@@ -1,0 +1,135 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{polyglossia}
+\usepackage{fontspec}
+\usepackage{svg}
+\svgpath{{../assets/}}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{microtype}
+\usepackage{graphicx}
+\graphicspath{{../assets/}}
+\usepackage{hyperref}
+\hypersetup{hidelinks}
+
+\setmainlanguage{arabic}
+\setotherlanguage{english}
+
+% Regular Arabic text, headings, punctuation, and bold: KFGQPC Uthman Taha Naskh
+\newfontfamily\arabicfont[
+  Script=Arabic,
+  Renderer=HarfBuzz,
+  AutoFakeBold=1.15
+]{KFGQPC Uthman Taha Naskh}
+
+\newfontfamily\arabicfontsf[
+  Script=Arabic,
+  Renderer=HarfBuzz,
+  AutoFakeBold=1.15
+]{KFGQPC Uthman Taha Naskh}
+
+\newfontfamily\arabicfonttt[
+  Script=Arabic,
+  Renderer=HarfBuzz,
+  AutoFakeBold=1.15
+]{KFGQPC Uthman Taha Naskh}
+
+% Quranic / Mushaf examples only: KFGQPC HAFS Uthmanic Script
+\newfontfamily\quranfont[
+  Script=Arabic,
+  Renderer=HarfBuzz
+]{KFGQPC HAFS Uthmanic Script}
+
+\newfontfamily\englishfont[
+  Script=Latin,
+  Renderer=HarfBuzz
+]{DejaVu Sans}
+
+% Commands for regular Arabic text vs. Quranic script examples
+\newcommand{\ar}[1]{\textarabic{#1}}
+\newcommand{\qur}[1]{%
+  \begingroup
+  \let\arabicfont\quranfont
+  \textarabic{#1}%
+  \endgroup
+}
+
+\title{مقترح: وضع همزة الوصل أسفل الألف عند الكسرة الابتدائية}
+\author{}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\section*{نظرة عامة}
+
+في الرسم القرآني القياسي (\textbf{الرسم العثماني})، تُرسم \textbf{همزة الوصل} (\qur{ٱ}) بصورة ثابتة \textbf{فوق} الألف، بغضّ النظر عن الحركة العارضة التي يُبتدأ بها عند القراءة من الكلمة.
+
+يقترح هذا الملف تحسينًا بصريًا لعرض النص العربي والقرآني: \textbf{وضع رمز همزة الوصل أسفل الألف عندما تبدأ الكلمة بكسرة عارضة (اجتلابية)}---ويظهر ذلك بوضوح في أفعال الأمر التي يكون حرفها الثالث مفتوحًا أو مكسورًا (مثل: \qur{ٱضْرِبْ}، \qur{ٱجْلِسْ})، وكذلك في الأسماء والأفعال التي تُبتدأ بكسرة عند الابتداء.
+
+\section*{مقارنة بصرية}
+
+\begin{center}
+\begin{tabular}{@{} >{\centering\arraybackslash}p{0.47\textwidth} >{\centering\arraybackslash}p{0.47\textwidth} @{}}
+\toprule
+\textbf{العرض القياسي الحالي} & \textbf{العرض المقترح} \\
+\midrule
+\includesvg[width=0.5\linewidth]{kasrah-waslah-regular.svg} &
+\includesvg[width=0.5\linewidth]{kasrah-waslah-suggested.svg} \\
+\addlinespace
+تبقى همزة الوصل فوق الألف في جميع سياقات الحركات. &
+توضع همزة الوصل أسفل الألف للدلالة على الكسرة الابتدائية. \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section*{المسوّغات والسياق اللغوي}
+
+\subsection*{١. الاتساق البصري مع همزة القطع}
+في الرسم العربي المعتاد، يتغيّر موضع همزة القطع رأسيًا بحسب حركتها:
+\begin{itemize}
+  \item \textbf{فوق الألف} (\ar{أَ} / \ar{أُ}) عندما تكون مفتوحة أو مضمومة.
+  \item \textbf{أسفل الألف} (\ar{إِ}) عندما تكون مكسورة.
+\end{itemize}
+
+إنّ عكس هذا التوازي البصري على همزة الوصل يوفّر قرينة بصرية واضحة دون المساس بالرسم الأساسي للكلمة.
+
+\subsection*{٢. تخفيف العبء الذهني على القارئ}
+عند الابتداء بالقراءة بكلمة مبدوءة بهمزة وصل في فعل أمر، يحتاج القارئ إلى النظر في حركة \textbf{الحرف الثالث} (عين الفعل) لتحديد ما إذا كان الابتداء بالضم أو بالكسر:
+\begin{itemize}
+  \item \textbf{إذا كان الحرف الثالث مضمومًا} $\rightarrow$ يُبتدأ بالضم (مثل: \qur{ٱدْخُلْ}).
+  \item \textbf{إذا كان الحرف الثالث مفتوحًا أو مكسورًا} $\rightarrow$ يُبتدأ بالكسر (مثل: \qur{ٱضْرِبْ}، \qur{ٱجْلِسْ}).
+\end{itemize}
+
+إنّ وضع همزة الوصل تحت الألف في الكلمات المبدوءة بالكسرة يمنح المبتدئين وغير الناطقين بالعربية إشارة بصرية فورية، مع بقاء الوصل والدرج على حالهما أثناء القراءة المتصلة.
+
+\section*{نطاق التطبيق}
+
+\begin{center}
+\begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}X >{\centering\arraybackslash}p{0.24\textwidth} >{\centering\arraybackslash}p{0.18\textwidth} >{\centering\arraybackslash}p{0.20\textwidth} @{}}
+\toprule
+\textbf{الفئة} & \textbf{المثال} & \textbf{الابتداء} & \textbf{موضع الوصل} \\
+\midrule
+أمر (ثالثه مكسور) & \qur{ٱجْلِسْ} & كسرة & \textbf{أسفل الألف} \\
+أمر (ثالثه مفتوح) & \qur{ٱضْرِبْ} / \qur{ٱفْتَحْ} & كسرة & \textbf{أسفل الألف} \\
+أمر (ثالثه مضموم) & \qur{ٱدْخُلْ} & ضمة & \textbf{فوق الألف} (ثابت) \\
+أل التعريف (\qur{ٱلْـ}) & \qur{ٱلْكِتَابُ} & فتحة & \textbf{فوق الألف} (ثابت) \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\section*{ملاحظات تقنية للطباعة والترميز}
+
+\begin{itemize}
+  \item \textbf{الحفاظ على ترميز يونيكود:} يبقى الرمز الأساسي لألف الوصلة في معيار يونيكود أو الألف القياسية مقترنًا ببدائل سياقية أو ميزات خطوط \ar{أوبن تايب} الخاصة بالاستبدال السياقية.
+  \item \textbf{عدم الإخلال بالنص:} لأن التعديل يقتصر على موضع الشكل الطباعي في طبقة الخط أو العرض، فإن البحث النصي والفهرسة وعدد حروف الرسم العثماني تبقى دون أي تغيير.
+\end{itemize}
+
+\vfill
+\noindent\hfill\href{http://yelkan.org}{\includegraphics[height=1.4em]{yelkan.png}}
+
+\end{document}
+
+

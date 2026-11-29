@@ -1,0 +1,103 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{polyglossia}
+\usepackage{fontspec}
+\usepackage{svg}
+\svgpath{{../assets/}}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{graphicx}
+\graphicspath{{../assets/}}
+\usepackage{hyperref}
+\hypersetup{hidelinks}
+
+\setmainlanguage{english}
+\setotherlanguage{arabic}
+
+% Set KFGQPC HAFS Uthmanic Script for Arabic
+\newfontfamily\arabicfont[
+  Script=Arabic,
+  Renderer=HarfBuzz
+]{KFGQPC HAFS Uthmanic Script}
+
+\newcommand{\ar}[1]{\textarabic{#1}}
+
+\title{Proposal: Contextual Placement of \textit{Hamzat al-Waṣl} Below the \textit{Alif} for Initial \textit{Kasrah}}
+\author{}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\section*{Overview}
+
+In standard Quranic orthography (\textit{Rasm \textsuperscript{c}Uthmānī}), \textit{hamzat al-waṣl} (\ar{ٱ}) is consistently rendered \textbf{above} the \textit{alif}, regardless of the auxiliary vowel (\textit{ḥarakah}) used when initiating recitation from that word.
+
+This proposal suggests a visual refinement for Arabic and Quranic text rendering: \textbf{placing the \textit{hamzat al-waṣl} symbol below the \textit{alif} when a word begins with a situational (epenthetic) \textit{kasrah}}---most notably in imperative verbs whose third root letter carries a \textit{fatḥah} or \textit{kasrah} (e.g., \textit{iḍrib} / \ar{ٱضْرِبْ}, \textit{ijlis} / \ar{ٱجْلِسْ}), as well as standard nouns and verbs taking an initial \textit{kasrah} upon starting.
+
+\section*{Visual Comparison}
+
+\begin{center}
+\begin{tabular}{@{} >{\centering\arraybackslash}p{0.47\textwidth} >{\centering\arraybackslash}p{0.47\textwidth} @{}}
+\toprule
+\textbf{Current Standard Rendering} & \textbf{Suggested Rendering} \\
+\midrule
+\includesvg[width=0.5\linewidth]{kasrah-waslah-regular.svg} &
+\includesvg[width=0.5\linewidth]{kasrah-waslah-suggested.svg} \\
+\addlinespace
+\textit{Hamzat al-waṣl} remains above the \textit{alif} across all vowel contexts. &
+\textit{Hamzat al-waṣl} is positioned below the \textit{alif} to cue an initial \textit{kasrah}. \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section*{Rationale \& Linguistic Context}
+
+\subsection*{1. Visual Consistency with \textit{Hamzat al-Qaṭ\textsuperscript{c}}}
+In standard Arabic orthography, \textit{hamzat al-qaṭ\textsuperscript{c}} shifts its vertical position according to its vowel:
+\begin{itemize}
+  \item \textbf{Above the \textit{alif}} (\ar{أَ} / \ar{أُ}) when vocalized with \textit{fatḥah} or \textit{ḍammah}.
+  \item \textbf{Below the \textit{alif}} (\ar{إِ}) when vocalized with \textit{kasrah}.
+\end{itemize}
+
+Mirroring this spatial convention for \textit{hamzat al-waṣl} creates an intuitive visual parallel without altering the underlying consonantal skeleton (\textit{rasm}).
+
+\subsection*{2. Reducing Cognitive Load for Reciters}
+When starting recitation (\textit{ibtidā\textsuperscript{ʾ}}) on a verb beginning with \textit{hamzat al-waṣl}, the reader must inspect the vowel of the \textbf{third root letter} (\textit{\textsuperscript{c}ayn al-fi\textsuperscript{c}l}) to determine whether the initial vowel is \textit{ḍammah} or \textit{kasrah}:
+\begin{itemize}
+  \item \textbf{Third letter has \textit{ḍammah}} $\rightarrow$ Start with \textit{ḍammah} (e.g., \textit{udkhul} / \ar{ٱدْخُلْ}).
+  \item \textbf{Third letter has \textit{fatḥah} or \textit{kasrah}} $\rightarrow$ Start with \textit{kasrah} (e.g., \textit{iḍrib} / \ar{ٱضْرِبْ}, \textit{ijlis} / \ar{ٱجْلِسْ}).
+\end{itemize}
+
+Placing \textit{hamzat al-waṣl} beneath the \textit{alif} in \textit{kasrah}-initial words gives learners and non-native readers an immediate visual cue while preserving silent elision (\textit{waṣl}) during continuous reading.
+
+\section*{Scope of Application}
+
+\begin{center}
+\begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{0.22\textwidth} >{\raggedright\arraybackslash}p{0.20\textwidth} >{\raggedright\arraybackslash}p{0.21\textwidth} @{}}
+\toprule
+\textbf{Category} & \textbf{Example} & \textbf{Start (\textit{Ibtidā\textsuperscript{ʾ}})} & \textbf{\textit{Waṣlah} Position} \\
+\midrule
+Imperative (3rd \textit{kasrah}) & \ar{ٱجْلِسْ} (\textit{ijlis}) & \textit{Kasrah} (\textit{i}) & \textbf{Below \textit{alif}} \\
+Imperative (3rd \textit{fatḥah}) & \ar{ٱضْرِبْ} / \ar{ٱفْتَحْ} (\textit{iftaḥ}) & \textit{Kasrah} (\textit{i}) & \textbf{Below \textit{alif}} \\
+Imperative (3rd \textit{ḍammah}) & \ar{ٱدْخُلْ} (\textit{udkhul}) & \textit{Ḍammah} (\textit{u}) & \textbf{Above \textit{alif}} (unchanged) \\
+Definite article (\ar{ٱلْـ}) & \ar{ٱلْكِتَابُ} (\textit{al-kitābu}) & \textit{Fatḥah} (\textit{a}) & \textbf{Above \textit{alif}} (unchanged) \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\section*{Technical Notes for Typography \& Encoding}
+
+\begin{itemize}
+  \item \textbf{Unicode Preservation:} The underlying character remains \texttt{U+0671} (\texttt{ARABIC LETTER ALEF WASLA}) or standard \texttt{U+0627} (\texttt{ARABIC LETTER ALEF}) paired with an OpenType stylistic set / contextual glyph substitution (\texttt{calt} / \texttt{ss01}).
+  \item \textbf{Non-Destructive:} Because this change is strictly a glyph-positioning rule at the font or layout layer, plain-text search, indexing, and \textit{Rasm \textsuperscript{c}Uthmānī} character counts remain 100\% unaffected.
+\end{itemize}
+
+\vfill
+\noindent\hfill\href{http://yelkan.org}{\includegraphics[height=1.4em]{yelkan.png}}
+
+\end{document}
